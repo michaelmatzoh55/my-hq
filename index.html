@@ -12,13 +12,13 @@
 <meta name="apple-mobile-web-app-title" content="My HQ">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0B0C0E">
-<meta name="claude:search" content="My HQ is a bold, dark command-center app for personal development, organization and everything you own: daily habits with streaks, life areas like body, mind, schedule and money, your own appointments and goals, plus trucks, homes, boats and tools. Each thing gets a big colorful illustrated card with a health score, you snap receipts for AI to read and file, set reminders, and ask an AI mechanic questions. Feels like a car-care app crossed with a home upkeep tracker, with a dashboard health ring and swipeable cards.">
+<meta name="claude:search" content="My HQ is a bold, dark command-center app for personal development, organization and everything you own: daily habits with streaks, life areas like body, mind, schedule and money, your own appointments and goals, plus trucks, motorcycles, homes, boats and tools. Each thing gets a big colorful illustrated card with a health score, you snap receipts for AI to read and file, set reminders, and ask an AI mechanic questions. Feels like a car-care app crossed with a home upkeep tracker, with a dashboard health ring and swipeable cards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0B0C0E;--card:#16181C;--card2:#1F2227;--line:#2A2D33;--ink:#F4F1EA;--mute:#A0A5AD;--acc:#FF5A1F;--yel:#FFC531;--ok:#2DD4BF;--bad:#FF5A1F}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(90% 40% at 100% 0%,rgba(255,90,31,.10),transparent 70%) fixed,radial-gradient(80% 40% at 0% 100%,rgba(76,141,255,.08),transparent 70%) fixed,var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,.disp{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;margin:0;line-height:.95;letter-spacing:.5px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -78,8 +78,30 @@ button{cursor:pointer}
 .tl div{background:var(--card);border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .tl b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:24px;color:var(--yel)}
 /* empty */
-.door{background:var(--card);border-radius:28px;padding:22px;text-align:center;overflow:hidden}
-.door svg{width:100%;max-width:340px;display:block;margin:0 auto 8px}
+.door{background:radial-gradient(120% 60% at 50% 0%,rgba(255,90,31,.16),transparent 60%),var(--card);border-radius:28px;padding:16px 16px 20px;text-align:center;overflow:hidden;border:1px solid rgba(255,255,255,.06);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.door svg.scene{width:100%;max-width:none;display:block;margin:0 auto 16px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.twk{animation:twk 2.8s ease-in-out infinite}
+@keyframes twk{50%{opacity:.25}}
+.hqdoor{animation:hqdoor 4.5s ease-in-out infinite}
+@keyframes hqdoor{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.hqinside{animation:hqglow 3s ease-in-out infinite}
+@keyframes hqglow{50%{opacity:.7}}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left}
+.tile{--c:#FF5A1F;position:relative;overflow:hidden;border:0;border-radius:22px;min-height:156px;padding:12px 14px 14px;display:flex;flex-direction:column;justify-content:flex-end;color:#111;background:var(--c);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 62%,#fff) 0%,var(--c) 48%,color-mix(in srgb,var(--c) 72%,#000) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.18),0 10px 24px -8px color-mix(in srgb,var(--c) 70%,transparent);animation:tileIn .45s cubic-bezier(.2,1.4,.4,1) both;transition:transform .15s}
+.tile::before{content:'';position:absolute;inset:0;background:radial-gradient(80% 60% at 85% 10%,rgba(255,255,255,.35),transparent 60%);pointer-events:none}
+.tile:active{transform:scale(.96)}
+.tile .tart{position:absolute;top:10px;right:-10px;width:74%;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25));transition:transform .3s}
+.tile .tart svg{width:100%;height:auto;display:block}
+.tile:hover .tart{transform:translateY(-3px) rotate(-2deg)}
+.tile .tplus{position:absolute;top:10px;left:12px;width:30px;height:30px;border-radius:15px;background:rgba(0,0,0,.82);color:#fff;font-weight:700;font-size:20px;line-height:30px;text-align:center}
+.tile .tname{position:relative;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:.95;letter-spacing:.5px}
+.tile .thint{position:relative;font-size:12.5px;font-weight:600;opacity:.78;margin-top:3px;line-height:1.25}
+.tile.wide{grid-column:1/-1;min-height:120px;padding-right:42%}
+.tile.wide .tart{width:40%;top:auto;bottom:4px;right:6px}
+@keyframes tileIn{from{transform:translateY(18px) scale(.94);opacity:0}}
+.tc:not(.ph):not(.addc)::before{content:'';position:absolute;inset:0;background:radial-gradient(90% 60% at 100% 0%,rgba(255,255,255,.32),transparent 60%),linear-gradient(180deg,transparent 55%,rgba(0,0,0,.16));pointer-events:none}
+.tc:not(.addc){box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 30px -12px rgba(0,0,0,.7)}
+.types label:last-child:nth-child(3n+1){grid-column:1/-1}
 .door h2{font-size:42px}
 @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
 .pop{animation:pop .35s ease-out}
@@ -113,6 +135,7 @@ button{cursor:pointer}
 .av8>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .av8 .hd{position:absolute;left:27%;top:6.667%;width:46%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px #111;background:#E8B48A;overflow:hidden}
 .av8 .hd.sf{background:#E8B48A var(--selfie) 50% 50%/cover no-repeat}
+.av8 .hd.cut{left:23%;top:-2%;width:54%;border-radius:0;box-shadow:none;overflow:visible;background:var(--selfie) 50% 50%/contain no-repeat;filter:drop-shadow(2px 0 0 #111) drop-shadow(-2px 0 0 #111) drop-shadow(0 2px 0 #111) drop-shadow(0 -2px 0 #111) drop-shadow(0 6px 6px rgba(0,0,0,.3))}
 .av8 .hd svg{width:100%;height:100%;display:block}
 .tc .art.meav{width:44%;right:12px;bottom:88px}
 @keyframes bob{50%{transform:translateY(-5px) rotate(-1.5deg)}}
@@ -196,6 +219,7 @@ const money=n=>'$'+Number(n||0).toLocaleString(undefined,{maximumFractionDigits:
 
 const ART={
 vehicle:`<svg viewBox="0 0 220 110" aria-hidden="true"><ellipse cx="112" cy="100" rx="100" ry="6" fill="rgba(0,0,0,.25)"/><path d="M8 52h104v-8h10l14-26h46l18 26h8a8 8 0 018 8v26H8z" fill="#fff"/><path d="M8 52h104" stroke="#111" stroke-width="3"/><path d="M142 24h38l14 22h-60z" fill="#1d2025"/><path d="M160 24v22" stroke="#fff" stroke-width="3"/><rect x="200" y="58" width="12" height="8" rx="2" fill="#FFC531"/><rect x="8" y="58" width="8" height="10" rx="2" fill="#E11D2E"/><path d="M8 76h204" stroke="rgba(0,0,0,.15)" stroke-width="4"/><circle cx="52" cy="82" r="18" fill="#111"/><circle cx="52" cy="82" r="8" fill="#cfd3d8"/><circle cx="170" cy="82" r="18" fill="#111"/><circle cx="170" cy="82" r="8" fill="#cfd3d8"/></svg>`,
+moto:`<svg viewBox="0 0 220 120" aria-hidden="true"><ellipse cx="112" cy="113" rx="98" ry="5" fill="rgba(0,0,0,.25)"/><circle cx="50" cy="86" r="24" fill="#111"/><circle cx="50" cy="86" r="12" fill="#cfd3d8"/><circle cx="50" cy="86" r="4" fill="#111"/><circle cx="172" cy="86" r="24" fill="#111"/><circle cx="172" cy="86" r="12" fill="#cfd3d8"/><circle cx="172" cy="86" r="4" fill="#111"/><path d="M50 86L94 70" stroke="#111" stroke-width="6" stroke-linecap="round"/><path d="M24 74a28 28 0 0144-18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M150 66a26 26 0 0140 4" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M172 86L148 34" stroke="#111" stroke-width="7" stroke-linecap="round"/><path d="M138 30l20-6" stroke="#111" stroke-width="6" stroke-linecap="round"/><rect x="84" y="60" width="38" height="24" rx="5" fill="#cfd3d8" stroke="#111" stroke-width="4"/><path d="M90 72h26M90 78h26" stroke="#111" stroke-width="2.5"/><path d="M96 88H34" stroke="#cfd3d8" stroke-width="7" stroke-linecap="round"/><path d="M130 44l20-8M142 54l-22 18" stroke="#111" stroke-width="6" stroke-linecap="round"/><path d="M76 56q18-20 56-14l12 16H76z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M86 50q14-8 30-6" fill="none" stroke="#FFC531" stroke-width="4" stroke-linecap="round"/><path d="M38 52h40l-4 9H40z" fill="#111" stroke="#111" stroke-width="3" stroke-linejoin="round"/><rect x="24" y="56" width="10" height="7" rx="2" fill="#E11D2E"/><circle cx="154" cy="46" r="8" fill="#FFC531" stroke="#111" stroke-width="3"/></svg>`,
 home:`<svg viewBox="0 0 220 120" aria-hidden="true"><ellipse cx="110" cy="112" rx="96" ry="6" fill="rgba(0,0,0,.25)"/><rect x="22" y="52" width="176" height="56" rx="4" fill="#fff"/><path d="M14 56l96-40 96 40" fill="none" stroke="#111" stroke-width="9" stroke-linejoin="round"/><rect x="96" y="70" width="28" height="38" rx="3" fill="#1d2025"/><circle cx="118" cy="90" r="2.5" fill="#FFC531"/><rect x="40" y="66" width="38" height="24" rx="3" fill="#FFC531"/><path d="M59 66v24M40 78h38" stroke="#fff" stroke-width="3"/><rect x="142" y="66" width="38" height="24" rx="3" fill="#FFC531"/><path d="M161 66v24M142 78h38" stroke="#fff" stroke-width="3"/><rect x="150" y="20" width="14" height="24" fill="#111"/></svg>`,
 boat:`<svg viewBox="0 0 220 120" aria-hidden="true"><path d="M10 62h200l-22 34H40z" fill="#fff"/><path d="M26 74h172" stroke="#FF5A1F" stroke-width="5"/><path d="M70 62V40h60l18 22z" fill="#fff"/><path d="M82 46h44l10 12H82z" fill="#1d2025"/><path d="M100 40V18" stroke="#111" stroke-width="4"/><path d="M0 104c18-8 36 8 55 0s37-8 55 0 37 8 55 0 37-8 55 0" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="5" stroke-linecap="round"/><path d="M20 116c18-8 36 8 55 0s37-8 55 0 37 8 55 0" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="4" stroke-linecap="round"/></svg>`,
 me:`<svg viewBox="0 0 220 120" aria-hidden="true"><ellipse cx="110" cy="115" rx="72" ry="5" fill="rgba(0,0,0,.25)"/><path d="M48 118c0-34 26-50 62-50s62 16 62 50z" fill="#fff"/><path d="M92 70l18 22 18-22" fill="none" stroke="#111" stroke-width="5" stroke-linejoin="round"/><circle cx="110" cy="42" r="26" fill="#fff"/><path d="M84 38c2-16 14-24 26-24s24 8 26 24c-8-6-16-8-26-8s-18 2-26 8z" fill="#111"/><circle cx="101" cy="44" r="3" fill="#111"/><circle cx="119" cy="44" r="3" fill="#111"/><path d="M102 54q8 6 16 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M172 18l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#FFC531" stroke="#111" stroke-width="2"/><path d="M40 30l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="#fff"/></svg>`,
@@ -223,7 +247,7 @@ zen:{n:'Zen Master',tag:'Calm, cool, collected',bg:'#9D8CFF',b:()=>NECK+TORSO('#
 couch:{n:'Couch Legend',tag:'Resting is a skill',bg:'#2DD4BF',b:()=>`<path d="M40 124Q36 30 100 22Q164 30 160 124Z" fill="#7A818C" ${OL}/>`+NECK+TORSO('#7A818C')+`<path d="M90 120v40M110 120v40" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="90" cy="162" r="3.5" fill="#fff"/><circle cx="110" cy="162" r="3.5" fill="#fff"/><path d="M66 196H134L128 232H72Z" fill="#666D78" stroke="#111" stroke-width="3"/><path d="M140 222L186 168L160 150Z" fill="#FFC531" ${OL}/><path d="M162 150L186 168" stroke="#C8811A" stroke-width="8" stroke-linecap="round"/><circle cx="160" cy="180" r="5" fill="#E11D2E"/><circle cx="170" cy="168" r="4" fill="#E11D2E"/><circle cx="156" cy="196" r="4" fill="#E11D2E"/>`+HAND(146,214)}};
 const FACE=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 46C8 14 30 2 50 2s42 12 44 44c-10-14-26-20-44-20S16 32 6 46z" fill="#2A1A10"/><circle cx="35" cy="52" r="6" fill="#111"/><circle cx="65" cy="52" r="6" fill="#111"/><circle cx="37" cy="50" r="2" fill="#fff"/><circle cx="67" cy="50" r="2" fill="#fff"/><path d="M34 70q16 14 32 0" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="66" r="6" fill="#FF7AB6" opacity=".5"/><circle cx="76" cy="66" r="6" fill="#FF7AB6" opacity=".5"/></svg>`;
 function avatar(t,k,plus){const B=BODIES[k||t.body]||BODIES.boss,nm=esc(String(t.name||'ME').slice(0,8).toUpperCase()),sf=!!okPhoto(t.photo);
-  return `<div class="av8"><svg viewBox="0 0 200 240" aria-hidden="true">${B.b(nm)}</svg><div class="hd${sf?' sf':''}">${sf?'':FACE}</div>${plus&&!sf?'<svg class="plus" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#FFC531" stroke="#111" stroke-width="4"/><path d="M20 11v18M11 20h18" stroke="#111" stroke-width="5" stroke-linecap="round"/></svg>':''}${B.t?`<svg viewBox="0 0 200 240" aria-hidden="true">${B.t}</svg>`:''}</div>`}
+  return `<div class="av8"><svg viewBox="0 0 200 240" aria-hidden="true">${B.b(nm)}</svg><div class="hd${sf?' sf':''}${sf&&t.cut?' cut':''}">${sf?'':FACE}</div>${plus&&!sf?'<svg class="plus" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#FFC531" stroke="#111" stroke-width="4"/><path d="M20 11v18M11 20h18" stroke="#111" stroke-width="5" stroke-linecap="round"/></svg>':''}${B.t?`<svg viewBox="0 0 200 240" aria-hidden="true">${B.t}</svg>`:''}</div>`}
 const AREAPH={body:{h:'e.g. Walk 20 minutes',g:'e.g. Lose 15 lbs'},mind:{h:'e.g. Read 10 pages',g:'e.g. Read 12 books this year'},time:{h:'e.g. Plan tomorrow tonight',g:'e.g. Inbox zero every Friday'},money:{h:'e.g. No eating out',g:'e.g. Save $5,000'},work:{h:'e.g. 1 hour on my app',g:'e.g. Launch my app'}};
 const TPL=[
 ['body','rem','Doctor checkup',365],['body','rem','Dentist cleaning',180],['body','rem','Eye exam',365],['body','rem','Gym session',7],['body','rem','Yoga class',7],['body','rem','Haircut',30],['body','habit','Walk 20 minutes'],['body','habit','Drink 8 glasses of water'],['body','habit','Sleep by 11pm'],['body','habit','Stretch 10 minutes'],['body','goal','Lose 15 lbs'],['body','goal','Run a 5K'],
@@ -283,7 +307,8 @@ function useTpl(i){
   }
 }
 const areaOpts=Object.entries(AREAS).map(([k,v])=>[k,v.n]);
-const TYPES={me:{n:'Me',bg:'#FF7AB6'},vehicle:{n:'Vehicle',bg:'#FF5A1F'},home:{n:'Home',bg:'#2DD4BF'},boat:{n:'Boat',bg:'#4C8DFF'},appliance:{n:'Appliance',bg:'#B9A8FF'},tech:{n:'Tech',bg:'#7CE36B'},other:{n:'Gear',bg:'#FFC531'}};
+const TYPES={me:{n:'Me',bg:'#FF7AB6'},vehicle:{n:'Vehicle',bg:'#FF5A1F'},moto:{n:'Motorcycle',bg:'#F23D4F'},home:{n:'Home',bg:'#2DD4BF'},boat:{n:'Boat',bg:'#4C8DFF'},appliance:{n:'Appliance',bg:'#B9A8FF'},tech:{n:'Tech',bg:'#7CE36B'},other:{n:'Gear',bg:'#FFC531'}};
+const HINT={me:'Appointments, goals, habits',vehicle:'Car or truck',moto:'Bike, scooter, dirt bike',home:'House, condo, mobile home',boat:'Engine hours and upkeep',appliance:'Fridge, AC, washer',tech:'Phone, laptop, TV'};
 const tcolor=t=>(TYPES[t]||TYPES.other).bg;
 
 let items=[],view='home',cur=null,base=null,db=null,local=false,ready=false;
@@ -334,16 +359,31 @@ $('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('o
 
 const COPY={
 me:{name:'Your name, or just Me',det:'About you (optional)',detph:'e.g. Getting healthier and building my business',rem:'e.g. Dentist cleaning',remT:'New appointment or reminder',log:'e.g. Doctor visit copay',logT:'Log a visit or cost',meter:''},
-vehicle:{name:"e.g. Dad's Toyota pickup",det:'Details (optional)',detph:'Year, make, model, VIN',rem:'e.g. Oil change',remT:'New alert',log:'e.g. New brake pads',logT:'Log a job',meter:'Mileage (optional)'},
+vehicle:{name:"e.g. Dad's truck",det:'Notes (optional)',detph:'e.g. Color, mods, where it is kept',rem:'e.g. Oil change',remT:'New alert',log:'e.g. New brake pads',logT:'Log a job',meter:'Mileage (optional)'},
 home:{name:'e.g. Mobile home',det:'Details (optional)',detph:'Address, year built, size',rem:'e.g. Change AC filter',remT:'New alert',log:'e.g. Replaced kitchen faucet',logT:'Log a job',meter:''},
-boat:{name:'e.g. Bay boat',det:'Details (optional)',detph:'Year, make, length, engine',rem:'e.g. Flush the engine',remT:'New alert',log:'e.g. Lower unit service',logT:'Log a job',meter:'Engine hours (optional)'},
-appliance:{name:'e.g. Kitchen fridge',det:'Details (optional)',detph:'Brand, model, serial, warranty ends',rem:'e.g. Change the water filter',remT:'New alert',log:'e.g. Replaced the ice maker',logT:'Log a job',meter:''},
-tech:{name:'e.g. My iPhone',det:'Details (optional)',detph:'Brand, model, serial, warranty ends',rem:'e.g. Back up photos',remT:'New alert',log:'e.g. New screen protector',logT:'Log a job',meter:''},
-other:{name:'e.g. Pressure washer',det:'Details (optional)',detph:'Brand, model, serial number',rem:'e.g. Change the oil',remT:'New alert',log:'e.g. New spark plug',logT:'Log a job',meter:''}};
+moto:{name:'e.g. Weekend bike',det:'Notes (optional)',detph:'e.g. Color, mods, where it is kept',rem:'e.g. Chain clean and lube',remT:'New alert',log:'e.g. New rear tire',logT:'Log a job',meter:'Mileage (optional)'},
+boat:{name:'e.g. Bay boat',det:'Notes (optional)',detph:'e.g. Length, trailer, slip number',rem:'e.g. Flush the engine',remT:'New alert',log:'e.g. Lower unit service',logT:'Log a job',meter:'Engine hours (optional)'},
+appliance:{name:'e.g. Kitchen fridge',det:'Notes (optional)',detph:'e.g. Warranty ends, where you bought it',rem:'e.g. Change the water filter',remT:'New alert',log:'e.g. Replaced the ice maker',logT:'Log a job',meter:''},
+tech:{name:'e.g. My iPhone',det:'Notes (optional)',detph:'e.g. Storage size, warranty ends',rem:'e.g. Back up photos',remT:'New alert',log:'e.g. New screen protector',logT:'Log a job',meter:''},
+other:{name:'e.g. Pressure washer',det:'Notes (optional)',detph:'e.g. Where you bought it, warranty',rem:'e.g. Change the oil',remT:'New alert',log:'e.g. New spark plug',logT:'Log a job',meter:''}};
 const ttype=id=>(items.find(i=>i.id===id)||{}).type;
+/* Exact specs, one box each, so HQ knows exactly what model it is. */
+const SPEC={
+vehicle:[['year','Year','e.g. 2004'],['make','Make','e.g. Toyota'],['model','Model','e.g. Tacoma'],['trim','Trim (optional)','e.g. SR5, V6, 4x4'],['vin','VIN (optional)','17 characters, on the dash or door jamb']],
+moto:[['year','Year','e.g. 2019'],['make','Make','e.g. Honda'],['model','Model','e.g. Rebel 500'],['vin','VIN (optional)','17 characters, on the steering neck or frame']],
+boat:[['year','Year','e.g. 2018'],['make','Make','e.g. Sea Ray'],['model','Model','e.g. SPX 190'],['engine','Engine (optional)','e.g. Mercury 150 four-stroke'],['vin','Hull ID (optional)','12 characters, back right of the hull']],
+appliance:[['make','Brand','e.g. Whirlpool'],['model','Model number','On the sticker, often inside the door'],['serial','Serial number (optional)','On the same sticker']],
+tech:[['make','Brand','e.g. Apple'],['model','Model','e.g. iPhone 15 Pro'],['serial','Serial number (optional)','In Settings, General, About']],
+other:[['make','Brand','e.g. Ryobi'],['model','Model','e.g. RY142300'],['serial','Serial number (optional)','On the label']]};
+const SPECK=['year','make','model','trim','engine','vin','serial'];
+const specReq=(type,k)=>(type==='vehicle'||type==='moto'||type==='boat')&&['year','make','model'].includes(k);
+const specDefs=(type,t,cur)=>(type?(SPEC[type]||[]).map(s=>s[0]):SPECK).map(k=>{const s=(SPEC[type||cur]||[]).find(x=>x[0]===k)||[k,k,''];return {k,label:s[1],v:t?(t[k]||''):'',ph:s[2],type:k==='year'?'number':undefined,req:specReq(type||cur,k)?1:0}});
+const specVals=(type,v,keep)=>Object.fromEntries((SPEC[type]||[]).map(([k])=>[k,String(v[k]||'').trim().slice(0,60)]).filter(x=>keep||x[1]));
+const specLine=(t,short)=>{const a=[t.year,t.make,t.model,t.trim].filter(Boolean).join(' ');if(short)return a;return a+(t.engine?' · '+t.engine:'')+(t.vin?' · '+(t.type==='boat'?'Hull ID ':'VIN ')+t.vin:'')+(t.serial?' · S/N '+t.serial:'')};
+function applySpec(type){SPECK.forEach(k=>{const inp=$('#shB [name='+k+']');if(!inp)return;const s=(SPEC[type]||[]).find(x=>x[0]===k),lab=inp.parentElement;lab.style.display=s?'':'none';inp.required=!!s&&specReq(type,k);if(s){lab.firstChild.textContent=I.tr(s[1]);inp.placeholder=I.tr(s[2])}})}
 const cp=id=>COPY[ttype(id)]||{name:'',det:'Details (optional)',detph:'',rem:'e.g. Oil change, dentist, renew license',remT:'New reminder',log:'e.g. Repair, visit or purchase',logT:'Log a job or cost',meter:'Mileage / hours (optional)'};
 function typeSwap(nameV){
-  $('#shB').onchange=e=>{if(e.target.name!=='type')return;const C=COPY[e.target.value]||COPY.other,n=$('#shB [name=name]'),d=$('#shB [name=note]');
+  $('#shB').onchange=e=>{if(e.target.name!=='type')return;applySpec(e.target.value);const C=COPY[e.target.value]||COPY.other,n=$('#shB [name=name]'),d=$('#shB [name=note]');
     if(n){n.placeholder=C.name;if(e.target.value==='me'&&!n.value)n.value='Me';else if(e.target.value!=='me'&&n.value==='Me'&&!nameV)n.value=''}
     if(d){d.placeholder=C.detph;d.parentElement.firstChild.textContent=C.det}};
 }
@@ -352,10 +392,10 @@ function addThing(type){
   const hasMe=things().some(t=>t.type==='me'),picked=!!type;if(!type)type='vehicle';
   if(type==='me'&&hasMe){const m=things().find(t=>t.type==='me');return go('thing',m.id)}
   const C=COPY[type]||COPY.other;
-  sheet(type==='me'?'Add yourself':picked?'Add your '+({vehicle:'vehicle',home:'home',boat:'boat',appliance:'appliance',tech:'tech',other:'gear'}[type]):'What are you adding?',[...(picked?[{k:'type',type:'hidden',v:type}]:[{k:'type',type:'types',v:type}]),{k:'name',label:type==='me'?'Your name':'Name',v:type==='me'?'Me':'',ph:C.name,req:1},...(type==='me'?[]:[{k:'note',label:C.det,ph:C.detph}])],
+  sheet(type==='me'?'Add yourself':picked?'Add your '+({vehicle:'vehicle',moto:'motorcycle',home:'home',boat:'boat',appliance:'appliance',tech:'tech',other:'gear'}[type]):'What are you adding?',[...(picked?[{k:'type',type:'hidden',v:type}]:[{k:'type',type:'types',v:type}]),...(type==='me'?[]:specDefs(picked?type:'',null,type)),{k:'name',label:type==='me'?'Your name':'Nickname (optional)',v:type==='me'?'Me':'',ph:C.name,req:type==='me'?1:0},...(type==='me'?[]:[{k:'note',label:C.det,ph:C.detph}])],
   v=>{if(v.type==='me'&&things().some(t=>t.type==='me')){toast('You already have a Me card');return go('thing',things().find(t=>t.type==='me').id)}
-    const o={id:uid(),kind:'thing',name:v.name.trim()||(v.type==='me'?'Me':'My thing'),type:v.type||'vehicle',note:(v.note||'').trim(),created:new Date().toISOString()};put(o);toast(o.type==='me'?'Welcome to your HQ':o.name+' added to HQ');go('thing',o.id)});
-  typeSwap(false);
+    const sv=v.type==='me'?{}:specVals(v.type||'vehicle',v);const o={id:uid(),kind:'thing',...sv,name:v.name.trim()||(v.type==='me'?'Me':specLine(sv,1)||'My thing'),type:v.type||'vehicle',note:(v.note||'').trim(),created:new Date().toISOString()};put(o);toast(o.type==='me'?'Welcome to your HQ':o.name+' added to HQ');go('thing',o.id)});
+  typeSwap(false);applySpec(type);
 }
 function addRem(tid,pre={}){
   const C=cp(tid);sheet(ttype(tid)==='me'&&meArea==='body'?'New appointment':ttype(tid)==='me'&&meArea==='time'?'Add to my schedule':C.remT,[{k:'title',label:'What',v:pre.title||'',ph:(ttype(tid)==='me'&&meArea==='body')?'e.g. Doctor checkup':(ttype(tid)==='me'&&meArea==='time')?'e.g. Renew license, call the bank':C.rem,req:1},...(tid?[]:[{k:'thingId',label:'For',type:'select',v:'',opts:thingOpts(1)}]),{k:'due',label:'When',type:'date',v:pre.due||addDays(today(),30),req:1},{k:'every',label:'Repeats',type:'select',v:String(pre.every||0),opts:[['0','Just once'],['7','Every week'],['30','Every month'],['90','Every 3 months'],['180','Every 6 months'],['365','Every year']]}],
@@ -375,7 +415,7 @@ const habitRow=h=>{const on=doneToday(h),A=AREAS[h.area]||AREAS.body,n=streak(h)
 let meArea='';
 function addGoal(tid){
   const me=ttype(tid)==='me',ar=me?meArea:'',C=tid&&!me?COPY[ttype(tid)]:null;
-  const ph=me?(AREAPH[ar]||AREAPH.work).g:tid?(ttype(tid)==='home'?'e.g. Finish the kitchen remodel':ttype(tid)==='vehicle'?'e.g. Get it road-trip ready':ttype(tid)==='boat'?'e.g. Ready for summer':'e.g. Fix it up'):'e.g. Lose 15 lbs, save $5k, launch my app';
+  const ph=me?(AREAPH[ar]||AREAPH.work).g:tid?(ttype(tid)==='home'?'e.g. Finish the kitchen remodel':ttype(tid)==='vehicle'||ttype(tid)==='moto'?'e.g. Get it road-trip ready':ttype(tid)==='boat'?'e.g. Ready for summer':'e.g. Fix it up'):'e.g. Lose 15 lbs, save $5k, launch my app';
   sheet(ar?'New '+(AREAS[ar].w||AREAS[ar].n.toLowerCase())+' goal':tid&&!me?'New goal for '+tname(tid):'New goal',[{k:'title',label:'Goal',ph,req:1},...(me&&!ar?[{k:'area',label:'Area',type:'select',v:'work',opts:areaOpts}]:[]),...(tid?[]:[{k:'thingId',label:'For',type:'select',v:'',opts:thingOpts(1)},{k:'area',label:'Area',type:'select',v:'work',opts:areaOpts}]),{k:'due',label:'By when (optional)',type:'date',v:''}],
   v=>{put({id:uid(),kind:'goal',title:v.title.trim(),area:v.area||ar||(me||!tid?'work':''),thingId:tid||v.thingId||'',due:v.due||'',progress:0,done:false});toast('Goal set. Go get it.')});
 }
@@ -400,7 +440,8 @@ function vHome(){
   const ts=things(),soon=rems().filter(r=>daysTo(r.due)<=7),h=allHealth();
   let o=`<div class="top"><div><p class="sub">${esc(new Date().toLocaleDateString(I.loc(),{weekday:'long',month:'long',day:'numeric'}))}</p><h1 style="display:flex;align-items:center;gap:10px">My<span style="width:56px;height:56px;flex-shrink:0;display:block"><svg viewBox="0 0 120 120" role="img" aria-label="My HQ logo"><rect width="120" height="120" rx="30" fill="#17191C"/><rect x="3" y="3" width="114" height="114" rx="27" fill="none" stroke="#FF5A1F" stroke-width="4"/><path d="M20 50L60 22l40 28" fill="none" stroke="#FF5A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="22" r="6" fill="#FFC531"/><path d="M22 60h11v15h11V60h11v40H44V85H33v15H22z" fill="#F4F1EA"/><circle cx="81" cy="80" r="15" fill="none" stroke="#F4F1EA" stroke-width="11"/><path d="M86 87l11 13" stroke="#FFC531" stroke-width="11" stroke-linecap="round"/></svg></span></h1></div><button class="round" data-lang aria-label="Language"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button></div>`;
   if(!ts.length){
-    return o+`<section class="door pop"><svg viewBox="0 0 320 180" aria-hidden="true"><path d="M20 70L160 14l140 56v100H20z" fill="#1F2227"/><rect x="60" y="72" width="200" height="98" fill="#0B0C0E"/>${[0,1,2,3,4].map(i=>`<rect x="64" y="${78+i*18}" width="192" height="14" rx="2" fill="#2A2D33"/>`).join('')}<rect x="64" y="150" width="192" height="20" fill="#FF5A1F" opacity=".9"/><path d="M64 150l192 0" stroke="#FFC531" stroke-width="3"/><path d="M60 72h200" stroke="#FFC531" stroke-width="4"/></svg><h2>Build your HQ</h2><p class="s" style="margin:8px auto 16px;max-width:300px">Add yourself, your truck, your home or your boat. HQ tracks appointments, goals, repairs and costs, and tells you before something's a problem.</p><div class="btns">${['me','vehicle','home','boat','appliance','tech'].map(t=>`<button class="btn" style="background:${TYPES[t].bg};color:#111" data-addt="${t}">+ ${TYPES[t].n}</button>`).join('')}</div></section>`;
+    const tile=(t,i)=>`<button class="tile${t==='me'?' wide':''}" style="--c:${TYPES[t].bg};animation-delay:${i*45}ms" data-addt="${t}"><span class="tart">${ART[t]}</span><span class="tplus" aria-hidden="true">+</span><span class="tname">${TYPES[t].n}</span><span class="thint">${HINT[t]}</span></button>`;
+    return o+`<section class="door pop"><svg class="scene" viewBox="0 0 340 190" aria-hidden="true"><defs><linearGradient id="hqSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2340"/><stop offset="1" stop-color="#0F1220"/></linearGradient><linearGradient id="hqGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC531"/><stop offset="1" stop-color="#FF5A1F"/></linearGradient><radialGradient id="hqSpill" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#FFB347" stop-opacity=".55"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs><rect width="340" height="190" rx="18" fill="url(#hqSky)"/>${[[30,22,1.6],[72,40,1.1],[118,16,1.4],[214,24,1.2],[262,44,1.7],[306,18,1.1],[296,70,1],[44,70,1.2]].map(([x,y,r],i)=>`<circle class="twk" style="animation-delay:${i*.35}s" cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('')}<circle cx="282" cy="36" r="13" fill="#F4F1EA" opacity=".9"/><circle cx="288" cy="31" r="11" fill="#1B2340"/><path d="M0 162h340v28H0z" fill="#16181C"/><path d="M40 84L170 30l130 54v78H40z" fill="#23262C" stroke="#33373F" stroke-width="2"/><path d="M30 88L170 28l140 60" fill="none" stroke="#FF5A1F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="170" cy="28" r="6" fill="#FFC531"/><rect x="76" y="86" width="188" height="76" fill="#0B0C0E"/><rect x="76" y="118" width="188" height="44" fill="url(#hqGlow)" opacity=".9"/><g class="hqinside"><path d="M92 158v-14h40l10-14h24l10 14h10a5 5 0 015 5v9z" fill="#120600" opacity=".85"/><circle cx="108" cy="158" r="7" fill="#120600"/><circle cx="170" cy="158" r="7" fill="#120600"/><circle cx="214" cy="156" r="9" fill="none" stroke="#120600" stroke-width="5"/><circle cx="252" cy="156" r="9" fill="none" stroke="#120600" stroke-width="5"/><path d="M214 156l14-10h14l10 10M226 142h12l6-8" fill="none" stroke="#120600" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="hqdoor">${[0,1,2].map(i=>`<rect x="78" y="${88+i*10}" width="184" height="8" rx="2" fill="#2E323A"/>`).join('')}</g><path d="M76 118h188" stroke="#FFC531" stroke-width="3"/><path d="M76 86h188" stroke="#FFC531" stroke-width="4"/><path d="M70 162h200l40 28H30z" fill="url(#hqSpill)"/></svg><h2>Build your HQ</h2><p class="s" style="margin:8px auto 4px;max-width:310px">One place for you and everything you own. HQ tracks appointments, goals, repairs and costs, and tells you before something's a problem.</p><p class="lbl" style="margin:20px 0 10px;justify-content:center">What do you want to add first?</p><div class="tiles">${['me','vehicle','moto','home','boat','appliance','tech'].map(tile).join('')}</div><button class="add" style="margin-top:12px" data-addt="other">+ Something else</button></section>`;
   }
   o+=`<section class="hero pop">${ring(h)}<div style="position:relative;z-index:1"><p class="sub">You and your stuff</p><h2 style="font-size:38px;color:${hcol(h)}">${esc(hword(h,'','*'))}</h2><p class="s">${ts.length} ${ts.length===1?'thing':'things'} · ${soon.length?soon.length+' due this week':'nothing due this week'}</p></div></section>`;
   o+=`<p class="lbl">Your stuff <small>swipe →</small></p><div class="rail">${ts.some(t=>t.type==='me')?'':`<button class="tc" style="background:#FF7AB6" data-addt="me"><div><span class="chip">New</span><h2 style="margin-top:12px">Add yourself</h2></div><div class="art">${ART.me}</div><div class="foot">Doctor appointments, personal reminders, goals</div></button>`}${ts.map(card).join('')}<button class="tc addc" data-addt=""><span style="font-size:56px;line-height:1;color:var(--yel)">+</span><span class="t" style="color:var(--ink)">Add a car, appliance, phone, anything</span></button></div>`;
@@ -419,7 +460,7 @@ function vThing(){
   let o=`<div class="top"><button class="round" data-go="home" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="round" data-edit="${esc(t.id)}" aria-label="Edit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>
   <section class="phero pop${ph?' ph':''}" style="background:${tcolor(t.type)}${ph?`;background-image:url(${ph})`:''};border-radius:30px;padding:20px;color:#111;position:relative;overflow:hidden;${ph?'min-height:340px;display:flex;flex-direction:column;justify-content:flex-end':''}">
   <label class="phbtn"><input type="file" accept="image/*" data-photo="${esc(t.id)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${me?(okPhoto(t.photo)?'Change selfie':'Add selfie'):ph?'Change photo':'Add photo'}</label>
-  <h1 style="font-size:50px;max-width:75%">${esc(t.name)}</h1><p style="margin:6px 0 0;font-weight:600;opacity:.85">${esc(me?(BODIES[t.body]||BODIES.boss).tag:(t.note||TYPES[t.type]?.n||''))}</p>
+  <h1 style="font-size:50px;max-width:75%">${esc(t.name)}</h1><p style="margin:6px 0 0;font-weight:600;opacity:.85">${esc(me?(BODIES[t.body]||BODIES.boss).tag:(specLine(t)||t.note||TYPES[t.type]?.n||''))}</p>
   ${me?`<label class="bob" style="display:block;width:min(250px,66%);margin:8px auto -20px;cursor:pointer" aria-label="${okPhoto(t.photo)?'Change selfie':'Add selfie'}"><input type="file" accept="image/*" data-photo="${esc(t.id)}" style="position:absolute;width:1px;height:1px;opacity:0">${avatar(t,'',1)}</label></section><p class="lbl">Pick your look <small>swipe →</small></p><div class="rail">${Object.entries(BODIES).map(([k,B])=>`<button class="bd${(t.body||'boss')===k?' sel':''}" style="background:${B.bg}" data-body="${k}" aria-pressed="${(t.body||'boss')===k}">${avatar(t,k)}<span>${B.n}</span></button>`).join('')}</div>`:`<div class="art" style="margin:10px -30px -14px 30px">${ART[t.type]||ART.other}</div></section>`}`;
   if(me){
     const cnt=k=>habits().filter(x=>x.area===k).length+goals().filter(g=>g.area===k&&!g.done).length+rems().filter(r=>r.area===k).length;
@@ -504,12 +545,12 @@ function render(){
   if(view==='ask'){const c=$('#chat');c&&c.lastElementChild&&c.lastElementChild.scrollIntoView({block:'end'})}
 }
 
-/* One tap on the home avatar's + opens the camera/photo picker right away (no extra trip to the Me page). */
+/* One tap on the home avatar opens the camera/photo picker right away, whether adding or changing the selfie (no extra trip to the Me page). */
 const selfiePick=document.createElement('input');selfiePick.type='file';selfiePick.accept='image/*';selfiePick.style.cssText='position:fixed;left:-9999px;width:1px;height:1px;opacity:0';document.body.append(selfiePick);
 selfiePick.addEventListener('click',e=>e.stopPropagation());
 document.addEventListener('click',e=>{
   {const card=e.target.closest('.tc[data-thing]'),av=card&&card.querySelector('.meav'),r=av&&av.getBoundingClientRect(),hit=r&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom,t=hit&&items.find(i=>i.id===card.dataset.thing);
-   if(t&&t.type==='me'&&!okPhoto(t.photo)){e.preventDefault();e.stopPropagation();selfiePick.value='';selfiePick.dataset.photo=t.id;selfiePick.click();return}}
+   if(t&&t.type==='me'){e.preventDefault();e.stopPropagation();selfiePick.value='';selfiePick.dataset.photo=t.id;selfiePick.click();return}}
   const b=e.target.closest('button');if(!b||b.closest('#sheet'))return;const d=b.dataset;
   if('lang' in d)pickLang();
   else if(d.go)go(d.go);
@@ -526,8 +567,8 @@ document.addEventListener('click',e=>{
   else if(d.bump)bump(d.bump,Number(d.n));
   else if(d.delgoal)del(d.delgoal);
   else if(d.delrem)del(d.delrem);
-  else if(d.delthing){const id=d.delthing;sheet('Remove it and its history?',[{k:'ok',label:'Type REMOVE to confirm',req:1}],v=>{if(String(v.ok).trim().toUpperCase()!=='REMOVE')return toast('Not removed');items.filter(i=>i.thingId===id).forEach(i=>del(i.id));del(id);go('home')})}
-  else if(d.edit){const t=items.find(i=>i.id===d.edit);const C=COPY[t.type]||COPY.other;sheet('Edit',[{k:'name',label:t.type==='me'?'Your name':'Name',v:t.name,ph:C.name,req:1},...(t.type==='me'?[]:[{k:'note',label:C.det,v:t.note,ph:C.detph}])],v=>put({...t,name:v.name.trim(),note:t.type==='me'?t.note:(v.note||'').trim()}))}
+  else if(d.delthing){const id=d.delthing;sheet('Remove '+tname(id)+'?',[],()=>{items.filter(i=>i.thingId===id).forEach(i=>del(i.id));del(id);toast('Removed');go('home')});$('#shB').innerHTML='<p class="s" style="margin:0 0 6px;font-size:15px">This deletes it and all its history, alerts and goals. You can\'t undo this.</p>';$('#shF .btn:not(.ghost)').textContent=I.tr('Remove')}
+  else if(d.edit){const t=items.find(i=>i.id===d.edit);const C=COPY[t.type]||COPY.other;sheet('Edit',[...(t.type==='me'?[]:specDefs(t.type,t)),{k:'name',label:t.type==='me'?'Your name':'Nickname',v:t.name,ph:C.name,req:1},...(t.type==='me'?[]:[{k:'note',label:C.det,v:t.note,ph:C.detph}])],v=>put({...t,...(t.type==='me'?{}:specVals(t.type,v,1)),name:v.name.trim(),note:t.type==='me'?t.note:(v.note||'').trim()}))}
   else if('snapreset' in d){snapImg=null;snapRes=null;snapBlob=null;render()}
   else if(d.chip){ask(I.tr(d.chip))}
   else if(d.body){const t=items.find(i=>i.id===cur);if(t&&BODIES[d.body]){put({...t,body:d.body});toast(BODIES[d.body].tag)}}
@@ -535,7 +576,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',async e=>{
   const pid=e.target.dataset&&e.target.dataset.photo;
-  if(pid&&e.target.files[0]){const t=items.find(i=>i.id===pid);if(!t)return;if(t.type==='me')toast('Centering your face…');const url=t.type==='me'?await selfieData(e.target.files[0]):await photoData(e.target.files[0]);if(!url)return toast('Could not use that photo');put({...t,photo:url});toast('Looking good');return}
+  if(pid&&e.target.files[0]){const t=items.find(i=>i.id===pid);if(!t)return;if(t.type==='me')toast('Cutting out your head…');lastCut=false;const url=t.type==='me'?await selfieData(e.target.files[0]):await photoData(e.target.files[0]);if(!url)return toast('Could not use that photo');put({...t,photo:url,cut:t.type==='me'&&lastCut});toast('Looking good');return}
   if(e.target.id!=='pick'||!e.target.files[0])return;
   const f=e.target.files[0];snapBlob=await shrink(f);snapImg=URL.createObjectURL(snapBlob);snapRes=null;snapBusy=true;render();readPhoto();
 });
@@ -564,6 +605,22 @@ async function faceBox(bm){
       const b=v&&{x:Number(v.x),y:Number(v.y),w:Number(v.w),h:Number(v.h)};if(ok(b))return b}}catch(e){}
   return null;
 }
+let lastCut=false;
+/* Ask the AI to trace the head (hair, hat or hood included, down to the chin) so the background can be cut away. */
+async function headOutline(c){
+  try{const sample=await claude.use('sample');if(!sample||!(await sample.limits()).images)return null;
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));
+    const RULE=`The outline must hug the exact edge of the head like a sticker cut-out: include all of the hair, any hat or hood, and the ears; go around the jaw and stop at the bottom of the chin. Cut straight across under the chin. Leave out the neck, shoulders, clothing below the chin and every bit of background. Return ONLY JSON {"pts":[[x,y],...]} with 48 to 64 points going clockwise, spaced evenly, as fractions 0 to 1 of the image width and height from the top-left corner.`;
+    const clean=v=>{const p=v&&Array.isArray(v.pts)?v.pts.filter(Array.isArray).map(q=>[Number(q[0]),Number(q[1])]).filter(q=>q.every(n=>isFinite(n)&&n>=-.02&&n<=1.02)):[];if(p.length<10)return null;let A=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];A+=a[0]*b[1]-b[0]*a[1]}A=Math.abs(A)/2;return A>.1&&A<.9?p:null};
+    let p=clean(await sample.json(`This is a square photo of a person's head. Trace the outline of the head. ${RULE} If there is no head, return {"pts":[]}.`,{images:[blob],modelTier:'default'}));
+    if(!p)return null;
+    /* second pass: show the AI its own line and have it tighten every spot that is off */
+    try{const d=document.createElement('canvas');d.width=d.height=c.width;const dg=d.getContext('2d');dg.drawImage(c,0,0);dg.strokeStyle='#ff00ff';dg.lineWidth=3;dg.beginPath();p.forEach(([x,y],i)=>i?dg.lineTo(x*d.width,y*d.height):dg.moveTo(x*d.width,y*d.height));dg.closePath();dg.stroke();
+      const b2=await new Promise(r=>d.toBlob(r,'image/jpeg',.9));
+      const p2=clean(await sample.json(`The first image is a photo of a person's head. The second is the same photo with a magenta line that tries to trace the head outline, but it is not exact. Fix it: wherever the line cuts into the hair, hood, ears or face, move it out to the real edge; wherever it includes background, neck or shoulders, move it in to the real edge. Make sure no background is left inside. ${RULE}`,{images:[blob,b2],modelTier:'default'}));
+      if(p2)p=p2}catch(e){}
+    return p}catch(e){return null}
+}
 async function selfieData(f){
   try{const bm=await createImageBitmap(f),W=bm.width,H=bm.height,m=Math.min(W,H);
     const b=await faceBox(bm);let cx,cy,side;
@@ -573,7 +630,21 @@ async function selfieData(f){
     }else{side=m*.62;cx=W/2;cy=H>W?H*.4:H/2}  /* no face found: typical selfie spot */
     side=Math.min(side,m);
     let x=cx-side/2,y=cy-side/2;x=Math.max(0,Math.min(W-side,x));y=Math.max(0,Math.min(H-side,y));
-    const o=480,c=document.createElement('canvas');c.width=c.height=o;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(bm,x,y,side,side,0,0,o,o);
+    const o=360,c=document.createElement('canvas');c.width=c.height=o;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(bm,x,y,side,side,0,0,o,o);
+    lastCut=false;
+    try{const k=o/side;let pts=await headOutline(c);
+      if(!pts&&b){const fx=(b.x*W-x)*k,fy=(b.y*H-y)*k,fw=b.w*W*k,fh=b.h*H*k,fs=Math.max(fw,fh),ex=fx+fw/2,ey=fy+fh/2-fs*.1;pts=[];for(let i=0;i<32;i++){const a=i/32*Math.PI*2;pts.push([(ex+Math.cos(a)*fs*.6)/o,(ey+Math.sin(a)*fs*.72)/o])}}
+      if(pts){const P=pts.map(([px,py])=>[px*o,py*o]),n=P.length,mid=(a,z)=>[(a[0]+z[0])/2,(a[1]+z[1])/2];
+        const path=(ctx,dx)=>{ctx.beginPath();const s0=mid(P[n-1],P[0]);ctx.moveTo(s0[0]+dx,s0[1]);for(let i=0;i<n;i++){const e2=mid(P[i],P[(i+1)%n]);ctx.quadraticCurveTo(P[i][0]+dx,P[i][1],e2[0]+dx,e2[1])}ctx.closePath()};
+        /* soft 1-2px edge so it blends like a real cut-out */
+        const mk=document.createElement('canvas');mk.width=mk.height=o;const kg=mk.getContext('2d'),D=o*3;kg.shadowColor='#000';kg.shadowBlur=2.5;kg.shadowOffsetX=D;kg.fillStyle='#000';path(kg,-D);kg.fill();
+        const cut=document.createElement('canvas');cut.width=cut.height=o;const cg=cut.getContext('2d');cg.drawImage(c,0,0);cg.globalCompositeOperation='destination-in';cg.drawImage(mk,0,0);
+        /* trim to the head: centered side to side, chin at the very bottom so it lands on the neck */
+        const xs=P.map(q=>q[0]),ys=P.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),S=Math.max(x1-x0,y1-y0)*1.06;
+        const m=document.createElement('canvas');m.width=m.height=Math.round(S);m.getContext('2d').drawImage(cut,-((x0+x1)/2-S/2),-(y1+S*.02-S));
+        for(const sz of [360,280,220]){const out=document.createElement('canvas');out.width=out.height=sz;const og=out.getContext('2d');og.imageSmoothingQuality='high';og.drawImage(m,0,0,sz,sz);let u=out.toDataURL('image/webp',.85);if(!u.startsWith('data:image/webp'))u=out.toDataURL('image/png');if(u.length<190000){lastCut=true;return u}}
+      }
+    }catch(e){lastCut=false}
     let q=.8,u=c.toDataURL('image/jpeg',q);while(u.length>140000&&q>.35){q-=.1;u=c.toDataURL('image/jpeg',q)}return u}catch(e){return photoData(f)}
 }
 async function shrink(f){
@@ -583,7 +654,7 @@ async function readPhoto(){
   try{
     const sample=await claude.use('sample');
     if(!sample||!(await sample.limits()).images)throw {message:'Photo reading is not available here. Fill it in yourself.'};
-    const list=things().map(t=>({id:t.id,name:t.name,type:t.type,details:t.note}));
+    const list=things().map(t=>({id:t.id,name:t.name,type:t.type,exact_model:specLine(t),details:t.note}));
     const v=await sample.json(`${I.note()}You read photos for a home-and-vehicle upkeep app. The photo may be a repair receipt, a VIN or appliance sticker, a registration or insurance card, a doctor's appointment card or bill, or something else. For an appointment card, set rtitle to the appointment and rdue to its date. Today is ${today()}.
 The user owns these things (JSON): ${JSON.stringify(list)}
 Return ONLY a JSON object with these keys:
@@ -605,9 +676,9 @@ async function ask(q){
   chat.push({r:'user',t:q});const a={r:'ai',t:'Thinking…'};chat.push(a);render();
   try{
     const sample=await claude.use('sample');if(!sample)throw {message:'Ask is not available here.'};
-    const ctx={today:today(),things:things().map(t=>({name:t.name,type:t.type,details:t.note})),reminders:rems().map(r=>({what:r.title,for:tname(r.thingId),due:r.due})),habits:habits().map(h=>({habit:h.title,streak:streak(h),done_today:doneToday(h)})),goals:goals().map(g=>({goal:g.title,progress:g.progress+'%',by:g.due,done:g.done})),recent_work:logs().slice(0,25).map(l=>({what:l.title,for:tname(l.thingId),date:l.date,cost:l.cost,miles:l.miles}))};
+    const ctx={today:today(),things:things().map(t=>({name:t.name,type:t.type,exact_model:specLine(t),details:t.note})),reminders:rems().map(r=>({what:r.title,for:tname(r.thingId),due:r.due})),habits:habits().map(h=>({habit:h.title,streak:streak(h),done_today:doneToday(h)})),goals:goals().map(g=>({goal:g.title,progress:g.progress+'%',by:g.due,done:g.done})),recent_work:logs().slice(0,25).map(l=>({what:l.title,for:tname(l.thingId),date:l.date,cost:l.cost,miles:l.miles}))};
     const convo=chat.slice(0,-1).slice(-10).map(m=>(m.r==='user'?'User: ':'HQ: ')+m.t).join('\n');
-    const res=await sample(`${I.note()}You are HQ, a friendly, straight-talking helper: part mechanic, part handyman, part tech support, part life coach, inside an app that tracks a person's vehicles, home, boat, and their own appointments and goals. For health questions give general information only, never a diagnosis, and point them to their doctor. Answer in plain words, under 120 words, no markdown symbols. Use their data when it helps. Put safety first: if something could be dangerous (brakes, gas, electrical, steering), say so plainly and suggest a pro. If you don't know, say so. Prices are rough ranges and vary by area.
+    const res=await sample(`${I.note()}You are HQ, a friendly, straight-talking helper: part mechanic, part handyman, part tech support, part life coach, inside an app that tracks a person's vehicles, motorcycles, home, boat, and their own appointments and goals. For health questions give general information only, never a diagnosis, and point them to their doctor. Answer in plain words, under 120 words, no markdown symbols. Use their data when it helps. Put safety first: if something could be dangerous (brakes, gas, electrical, steering), say so plainly and suggest a pro. If you don't know, say so. Prices are rough ranges and vary by area.
 Their data (JSON): ${JSON.stringify(ctx)}
 Conversation:
 ${convo}
