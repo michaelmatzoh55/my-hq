@@ -531,6 +531,7 @@ function vAsk(){
   return `<section class="mech"><div class="av"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.4 2.4-2.6-.4-.4-2.6z"/></svg></div><div><h1 style="font-size:40px">Ask HQ</h1><p class="s">Mechanic, handyman and coach. Knows you and your stuff.</p></div></section>
   <div class="chat" id="chat" aria-live="polite">${chat.length?chat.map(m=>`<div class="${m.r==='user'?'me':'ai'}">${esc(m.t)}</div>`).join(''):`<div class="ai">What's going on? A weird noise, a leak, what's due, prepping for a doctor visit, or a goal you're stuck on. Hit me.</div>`}</div>
   <div class="chips">${["What's due soon?","Help me hit my goal","Questions for my doctor","It squeals when I brake"].map(c=>`<button data-chip="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+  ${askLeft!=null?`<p class="s" style="text-align:center;margin:4px 0 8px">${askLeft===1?'1 free question left today':askLeft+' free questions left today'}</p>`:''}
   <form class="askbar" id="askF"><label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your question</label><input id="q" placeholder="Describe the problem…" autocomplete="off"><button class="btn" style="border-radius:26px;min-width:52px" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>`;
 }
 
@@ -670,13 +671,23 @@ Return ONLY a JSON object with these keys:
   }catch(e){snapRes={summary:(e&&e.code==='not_granted')?'Photo reading was not allowed. Fill it in below.':(e&&e.message)||'I could not read that. Fill it in below.'}}
   snapBusy=false;if(view==='snap')render();
 }
-let asking=false;
+let asking=false,askLeft=null;
+function deviceId(){let d='';try{d=localStorage.getItem('hq-device')||'';if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('hq-device',d)}}catch(e){d='nostore'}return d}
 async function ask(q){
   if(asking)return;asking=true;
   chat.push({r:'user',t:q});const a={r:'ai',t:'Thinking…'};chat.push(a);render();
   try{
-    const sample=await claude.use('sample');if(!sample)throw {message:'Ask is not available here.'};
+    const web=!(window.claude&&claude.use);
+    const sample=web?null:await claude.use('sample');if(!web&&!sample)throw {message:'Ask is not available here.'};
     const ctx={today:today(),things:things().map(t=>({name:t.name,type:t.type,exact_model:specLine(t),details:t.note})),reminders:rems().map(r=>({what:r.title,for:tname(r.thingId),due:r.due})),habits:habits().map(h=>({habit:h.title,streak:streak(h),done_today:doneToday(h)})),goals:goals().map(g=>({goal:g.title,progress:g.progress+'%',by:g.due,done:g.done})),recent_work:logs().slice(0,25).map(l=>({what:l.title,for:tname(l.thingId),date:l.date,cost:l.cost,miles:l.miles}))};
+    if(web){
+      const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,ctx,convo:chat.slice(0,-2).slice(-10),lang:I.S.name,device:deviceId()})});
+      let j={};try{j=await r.json()}catch(e){}
+      if(typeof j.left==='number')askLeft=j.left;
+      if(!r.ok)throw {message:j.message||'Something went wrong. Try again.'};
+      a.t=j.text||'Something went wrong. Try again.';
+      asking=false;render();return;
+    }
     const convo=chat.slice(0,-1).slice(-10).map(m=>(m.r==='user'?'User: ':'HQ: ')+m.t).join('\n');
     const res=await sample(`${I.note()}You are HQ, a friendly, straight-talking helper: part mechanic, part handyman, part tech support, part life coach, inside an app that tracks a person's vehicles, motorcycles, home, boat, and their own appointments and goals. For health questions give general information only, never a diagnosis, and point them to their doctor. Answer in plain words, under 120 words, no markdown symbols. Use their data when it helps. Put safety first: if something could be dangerous (brakes, gas, electrical, steering), say so plainly and suggest a pro. If you don't know, say so. Prices are rough ranges and vary by area.
 Their data (JSON): ${JSON.stringify(ctx)}
